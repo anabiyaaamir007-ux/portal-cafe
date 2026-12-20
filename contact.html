@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Visit | Portal Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">Portal Cafe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact &amp; Visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-banner">
+      <h1>Contact &amp; Visit</h1>
+      <p>Drop by, say hello or ask a question.</p>
+    </section>
+
+    <section class="section contact-layout">
+
+      <div>
+        <h2>Visit Us</h2>
+        <address>
+          Block 6, Lower Ground Floor, IST, Islamabad<br>
+          Phone: 0349-5358867<br>
+          Email: <a href="mailto:Portalcafe6@gmail.com">Portalcafe6@gmail.com</a>
+        </address>
+
+        <h3>Opening Hours</h3>
+        <table class="hours-table">
+          <thead>
+            <tr><th>Days</th><th>Timings</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday – Sunday</td><td>9:00 AM – 5:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Send a Message</h2>
+
+        <form class="contact-form" id="contact-form" action="#">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+
+          <button type="submit" class="button">Submit</button>
+        </form>
+
+        <p id="thank-you" class="thank-you" hidden>Thank you for submitting this form</p>
+
+        <script>
+          document.getElementById("contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("thank-you").hidden = false;
+            this.reset();
+          });
+        </script>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>Portal Cafe</strong> &middot; Block 6, IST, Islamabad Expressway</p>
+    <p><a href="mailto:Portalcafe6@gmail.com">Portalcafe6@gmail.com</a></p>
+    <p>&copy; 2026 Portal Cafe. Block 6's own caf&eacute;.</p>
+  </footer>
+
+</body>
+</html>

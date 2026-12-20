@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations | Roast &amp; Crumb</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+
+
+<body>
+
+  <!-- Navigation Bar (same on every page; only class="active" moves) -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">Portal Cafe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html" class="active" aria-current="page">Reservations</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact &amp; Visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Page Title Banner -->
+    <section class="page-banner">
+      <h1>Reserve a Table</h1>
+      <p>Book in advance and we will have your spot ready.</p>
+    </section>
+
+    <section class="section reservation">
+
+      <!-- Confirmation Message (hidden until the form is submitted) -->
+      <div id="confirmed" class="confirmation" role="status">
+        <h2>Thank you!</h2>
+        <p>Your reservation has been made. You will be notified on the provided phone number in case of any changes.</p>
+        <a href="reservations.html" class="button">Make Another Reservation</a>
+      </div>
+
+      <!-- Reservation Form -->
+      <form class="contact-form reservation-form" action="reservations.html#confirmed" method="get">
+
+        <!-- Step 1: Date, Time and Guests -->
+        <fieldset>
+          <legend>1. When are you coming?</legend>
+          <div class="form-row">
+            <div>
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div>
+              <label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+              </select>
+            </div>
+            <div>
+              <label for="guests">Guests (1&ndash;8)</label>
+              <input type="number" id="guests" name="guests" min="1" max="8" placeholder="2" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Table Choice -->
+        <fieldset>
+          <legend>2. Choose your table</legend>
+          <div class="table-grid">
+
+          <label class="table-option">
+            <input type="radio" name="table" value="window" required>
+            <strong>Table for Two</strong>
+            <span>Best for 1&ndash;2 guests</span>
+          </label>
+
+          <label class="table-option">
+            <input type="radio" name="table" value="indoor">
+            <strong>Group Table</strong>
+            <span>Best for 3&ndash;4 guests</span>
+          </label>
+
+          <label class="table-option">
+            <input type="radio" name="table" value="family">
+            <strong>Basement Lounge</strong>
+            <span>Best for 5&ndash;8 guests</span>
+          </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Guest Details -->
+        <fieldset>
+          <legend>3. Your details</legend>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="0300-0000000" required>
+
+          <label for="requests">Special requests (optional)</label>
+          <textarea id="requests" name="requests" rows="3" placeholder="High chair, birthday, allergies..."></textarea>
+        </fieldset>
+
+        <button type="submit" class="button">Request Reservation</button>
+      </form>
+
+      <!-- Booking Rules -->
+      <p class="note">Please book at least one day ahead. For more than 8 guests, <a href="contact.html">contact us</a>.</p>
+
+    </section>
+
+  </main>
+
+  <!-- Footer (same on every page) -->
+  <footer class="footer">
+    <p><strong>Portal Cafe</strong> &middot; Block 6, IST, Islamabad Expressway</p>
+    <p><a href="mailto:Portalcafe6@gmail.com">Portalcafe6@gmail.com</a></p>
+    <p>&copy; 2026 Portal Cafe. Block 6's own caf&eacute;.</p>
+  </footer>
+
+  <script>
+  // Earliest bookable date = tomorrow (local time), recalculated on every page load
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const tomorrow = d.getFullYear() + '-' +
+                   String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                   String(d.getDate()).padStart(2, '0');
+  document.getElementById('date').min = tomorrow;
+</script>
+
+</body>
+</html>
